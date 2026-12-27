@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         ScratchWeb
-// @namespace    http://github.com/Luke-Software1024/ScratchWeb
+// @namespace    http://github.com/ScratchWeb-net/ScratchWeb
 // @version      1.1
 // @description  Client-side user script for ScratchWeb
 // @author       Luke-Software1024

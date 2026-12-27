@@ -6,7 +6,7 @@ Web requests in vanilla Scratch 3.0
 - Install the [Tampermonkey](https://tampermonkey.net) extension
 - Load the `ScratchWeb-1.user.js` user script in Tampermonkey
   - [from GreasyFork](https://greasyfork.org/en/scripts/612641-scratchweb)
-  - [or from GitHub.](https://github.com/Luke-Software1024/ScratchWeb/raw/refs/heads/main/ScratchWeb-1.user.js)
+  - [or from GitHub.](https://github.com/ScratchWeb-net/ScratchWeb/raw/refs/heads/main/ScratchWeb-1.user.js)
 - Run `server.py` (with sudo on Mac/Linux)
 
 # How it works
