@@ -3,6 +3,21 @@ import argparse
 
 repos = open("repos.txt", "rt").readlines()
 
+def install_find(args):
+    funcname = args.FuncName
+    for i in repos:
+        print(f"Locating {funcname} in repository {i}...")
+        conts = requests.get(i).text
+        funcs = conts.splitlines()[2:]
+        funcs = list(map(lambda x:x.split("/")[0], funcs))
+        if funcname in funcs:
+            print(f"Found {funcname} in this repository")
+            #install_get(conts, funcname)
+            return
+    print(f"ERROR! Could not find {funcname} in any repositories.")
+
+subcommands = {"install": install_find}
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(help="subcommands")
@@ -34,6 +49,7 @@ def main():
     repolist.set_defaults(sc="repolist")
 
     args = parser.parse_args()
+    subcommands[args.sc](args)
 
 if __name__ == "__main__":
     main()
