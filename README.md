@@ -220,7 +220,7 @@ Sp. URI category  Value
                   Don't include if not used
 ```
 
-## Supported URI Categories:Names
+## Supported URI Categories
 
 ### `test`
 
