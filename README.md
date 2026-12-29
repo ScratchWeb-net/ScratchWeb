@@ -110,6 +110,7 @@ Status Filetype  Body
        n = Network header (application/http)
        j = Json (application/json)
        x = Xml (*/xml)
+       a = Audio (audio/*)
 ```
 
 # Usage (WebSocket)
@@ -162,7 +163,10 @@ The package `outsrc` must contain:
 - One or more modules containing functions that expect 2 string arguments and return a string.
 - A `__main__` file with:
    - A dictionary named `funcs` mapping function names to function objects.
-      - A function name *can* be different from the function object's name.
+     - A function name *can* be different from the function object's name.
+   - Another dictionary named `funcs_audio` mapping function names to objects.
+     - But the functions are audio functions, meaning that they return an MP3, WAV or FLAC as bytes.
+     - Audio functions are called with the Text to Speech extension.
    - Imports to all other modules in the package.
 
 ## Usage
@@ -234,3 +238,10 @@ Returns a comma-separated list of every Outsource function currently installed.
 
 > [!NOTE]
 > For security purposes, names that remove or add Outsource functions will **never** be implemented.
+
+# Audio
+
+- Import the `Text to Speech` extension to the project.
+- Use one of these protocols:
+  - HTTP
+  - Outsource (audio functions only)

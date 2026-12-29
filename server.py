@@ -4,7 +4,7 @@ from io import BytesIO
 from PIL import Image, ImageOps
 from websockets.sync.client import connect
 from base64 import b64decode
-from outsrc import funcs
+from outsrc import funcs, funcs_audio
 from pathlib import Path
 from ftplib import FTP
 from time import strptime
@@ -15,7 +15,7 @@ ftp = FTP()
 
 http_methods = {"am": requests.get, "ar": requests.post, "az": requests.put, "eu": requests.delete, "bg": requests.patch, "ca": requests.options}
 http_body_methods = (requests.post, requests.put, requests.patch)
-types = {"text/html": "h", "text/css": "c", "text/plain": "t", "image/avif": "i", "image/bmp": "i", "image/gif": "i", "image/jpeg": "i", "image/png": "i", "image/tiff": "i", "application/json": "j", "application/xml": "x", "text/xml": "x"}
+types = {"text/html": "h", "text/css": "c", "text/plain": "t", "image/avif": "i", "image/bmp": "i", "image/gif": "i", "image/jpeg": "i", "image/png": "i", "image/tiff": "i", "application/json": "j", "application/xml": "x", "text/xml": "x", "audio/mpeg": "a", "audio/flac": "a", "audio/wav": "a"}
 
 # Convert images to custom b64 format
 color_to_b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
@@ -46,7 +46,7 @@ def process_image(_image: bytes):
     return string
 
 @app.route('/translate', methods=['GET']) 
-def server(): 
+def translate(): 
     # Get some info
     full_txt = request.args["text"].split("|")
     txt = full_txt[0]
@@ -83,7 +83,7 @@ def server():
                         text = result.text
                     case "i":
                         text = process_image(result.content)
-                    case "d":
+                    case "d" | "a":
                         text = result.content.hex()
                     case "n":
                         text = result.headers[header]
@@ -266,6 +266,46 @@ def server():
     res = jsonify(data)
     res.headers.add('Access-Control-Allow-Origin', '*') # CORS compliance
     return res
-    
+
+@app.route("/synth", methods=["GET"])
+def tts():
+    full_txt = request.args["text"].split("|")
+    txt = full_txt[0]
+    command = request.args["gender"]
+    match txt.split(":")[0]:
+        case "http" | "https":
+            # Make a HTTP request
+            method = requests.put if command=="male" else requests.get
+            if method in http_body_methods: # this method can have a request body
+                body = "|".join(full_txt[1:])
+                speech = requests.get(f"https://synthesis-service.scratch.mit.edu/synth?locale={request.args["locale"]}&gender=female&text={body}").content
+
+                method(txt, speech)
+                data = None
+            else: 
+                result = method(txt)
+
+                filetype = types.get(result.headers["content-type"].split(";")[0], "d")
+                match filetype:
+                    case "a":
+                        res = app.make_response(result.content)
+                    case _:
+                        with open("error1.mp3", "rb") as snd:
+                            res = app.make_response(snd.read())
+        case _:
+            if txt.split(":")[0] in funcs_audio:
+                # Run a ScratchWeb Outsource function
+                funcname = txt.split(":")[0]
+                arg = ":".join(txt.split(":")[1:])
+            
+                func = funcs_audio[funcname]
+                res = app.make_response(func(arg, command))
+            else:
+                # Unknown protocol!
+                with open("error2.mp3", "rb") as snd:
+                    res = app.make_response(snd.read())
+    res.headers.add('Access-Control-Allow-Origin', '*') # CORS compliance
+    return res
+
 if __name__ == '__main__': 
     app.run(host='127.0.0.1', port=80)
