@@ -243,5 +243,5 @@ Returns a comma-separated list of every Outsource function currently installed.
 
 - Import the `Text to Speech` extension to the project.
 - Use one of these protocols:
-  - HTTP
+  - HTTP (Alto = GET, Tenor = PUT)
   - Outsource (audio functions only)
