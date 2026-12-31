@@ -22,12 +22,12 @@ def install_get(url):
         else:
             t = "Audio/text function"
         print(f"\t`{i}:` - {t}")
-    confirmation = input("\nDo you want to install this extension (y/n)?")
+    confirmation = input("\nDo you want to install this function (y/n)?")
     confirmation = confirmation.lower() == "y"
     if confirmation:
         exit()
     else:
-        print("Extension rejected, finding other versions...")
+        print("Function rejected, finding other versions...")
 
 def install_find(args):
     funcname = args.funcname
