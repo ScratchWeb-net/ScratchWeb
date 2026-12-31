@@ -1,6 +1,8 @@
 from requests import get
 import argparse
 from json import loads
+from os import chdir; chdir(__file__.removesuffix("osf.py")); del chdir
+from pickle import dump, load
 
 repos = open("repos.txt", "rt").readlines()
 
@@ -25,6 +27,15 @@ def install_get(url):
     confirmation = input("\nDo you want to install this function (y/n)?")
     confirmation = confirmation.lower() == "y"
     if confirmation:
+        name = metadata["code"].split("/")[-1]
+        print(f"Downloading {name}...")
+
+        data = get(metadata["code"]).text
+        with open("../outsrc/" + name, "xt") as file:
+            file.write(data)
+
+        print("Downloaded.")
+        print("Installing...")
         exit()
     else:
         print("Function rejected, finding other versions...")
