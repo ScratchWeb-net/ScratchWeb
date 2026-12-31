@@ -142,6 +142,10 @@ def translate():
                             f = funcs.keys()
                             format_f = [f"{x}|{"1" if (funcs[x].__doc__ is not None and "SUPPORTS_SWFP" in funcs[x].__doc__) else "0"}" for x in f]
                             data = {"result": " ".join(format_f)}
+                        case "ar":
+                            # Outsource audio function listing
+                            f = funcs_audio.keys()
+                            data = {"result": " ".join(f)}
                         case _:
                             data = {"result": "ERROR! That Outsource subcommand does not exist."}
                 case _:

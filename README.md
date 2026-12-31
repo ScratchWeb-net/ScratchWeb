@@ -225,15 +225,13 @@ Sp. URI category  Value
                   Don't include if not used
 ```
 
-## Supported URI Categories
-
-### `test`
+## `test`
 
 Does not require a value.
 
 Always returns: `ScratchWeb test file`
 
-### `outsource` (Amharic)
+## `outsource` (Amharic)
 
 Returns a list of every Outsource function currently installed in this format:
 
@@ -242,6 +240,11 @@ funcname|0 funcname2|1
    ^^                ^
 Function name  Supports SWFP?
                0=no 1=yes
+```
+
+## `outsource` (Arabic)
+
+Returns a space-separated list of every Outsource *audio* function currently installed.
 
 > [!NOTE]
 > For security purposes, names that remove or add Outsource functions will **never** be implemented.
