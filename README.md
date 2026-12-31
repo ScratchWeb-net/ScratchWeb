@@ -46,6 +46,7 @@ l|example.txt|16|2147483647|0 folder|0|2147483647|1
 ## ScratchWeb File Protocol (SWFP)
 
 This protocol allows for Outsource extensions to work with ScratchWeb software not specifically designed with them in mind.
+Outsource extensions with SWFP support must disclose it by putting `SUPPORTS_SWFP` in the docstring of the supported functions.
 
 - Translate text in one of these format/language pairs:
 
@@ -234,7 +235,13 @@ Always returns: `ScratchWeb test file`
 
 ### `outsource` (Amharic)
 
-Returns a comma-separated list of every Outsource function currently installed.
+Returns a list of every Outsource function currently installed in this format:
+
+```
+funcname|0 funcname2|1
+   ^^                ^
+Function name  Supports SWFP?
+               0=no 1=yes
 
 > [!NOTE]
 > For security purposes, names that remove or add Outsource functions will **never** be implemented.

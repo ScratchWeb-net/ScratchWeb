@@ -140,7 +140,8 @@ def translate():
                         case "am":
                             # Outsource function listing
                             f = funcs.keys()
-                            data = {"result": ",".join(f)}
+                            format_f = [f"{x}|{"1" if (funcs[x].__doc__ is not None and "SUPPORTS_SWFP" in funcs[x].__doc__) else "0"}" for x in f]
+                            data = {"result": " ".join(format_f)}
                         case _:
                             data = {"result": "ERROR! That Outsource subcommand does not exist."}
                 case _:
