@@ -1,4 +1,5 @@
 from . import echo
 
-funcs: dict[str, function] = {"echo": echo.echo}
-funcs_audio: dict[str, function] = {"echo": echo.sndecho}
+from os import chdir; chdir(__file__.removesuffix("__init__.py")); del chdir
+funcs = {"echo": echo.echo, }
+funcs_audio = {"echo": echo.sndecho, }
